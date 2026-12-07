@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faff">
+  <title>总分排行榜 · 网络2601班</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/results.css">
+  <script type="module" src="/results.js"></script>
+</head>
+<body>
+  <div class="scene" aria-hidden="true"></div>
+  <main class="shell results-shell">
+    <header class="masthead results-masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><span class="check"></span></span>网络2601班</div>
+      <a class="back-link" href="/"><span aria-hidden="true">←</span>返回投票</a>
+    </header>
+    <section class="card results-card" aria-labelledby="results-title">
+      <div class="results-intro">
+        <div class="results-heading">
+          <h1 id="results-title">总分排行榜</h1>
+          <div class="results-meta">
+            <p class="lead" id="results-status" role="status">正在读取结果…</p>
+            <progress id="results-progress" max="1" value="0" aria-label="全班提交进度" hidden></progress>
+          </div>
+        </div>
+        <div class="result-actions" id="result-actions" hidden>
+          <button type="button" class="secondary-button result-refresh" id="refresh"><span class="action-icon" aria-hidden="true">↻</span>刷新</button>
+          <button type="button" class="secondary-button result-export" id="export"><span class="action-icon" aria-hidden="true">↓</span>下载汇总 CSV</button>
+        </div>
+      </div>
+      <p class="message" id="results-error" role="alert"></p>
+      <div class="leaderboard" id="leaderboard" hidden>
+        <p class="ranking-note"><span>按总分从高到低排列，同分并列。</span><span id="vote-count-note"></span></p>
+        <div class="leaderboard-head" aria-hidden="true">
+          <span>排名</span><span>姓名</span><span>总分</span><span>票数</span><span>平均分</span>
+        </div>
+        <ul class="leaderboard-list" id="result-rows" role="list" aria-label="投票排名与评分明细"></ul>
+      </div>
+    </section>
+  </main>
+  <dialog class="vote-dialog" id="vote-dialog" aria-labelledby="detail-title" aria-describedby="detail-summary">
+    <div class="dialog-frame">
+      <div class="dialog-heading">
+        <div>
+          <h2 id="detail-title"></h2>
+          <p id="detail-summary"></p>
+        </div>
+        <button type="button" id="close-details" class="text-button" autofocus>关闭</button>
+      </div>
+      <div class="dialog-body" id="detail-body" tabindex="0" role="region" aria-label="投票人和分数"></div>
+    </div>
+  </dialog>
+</body>
+</html>

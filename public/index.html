@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>班级投票 · 网络2601班</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <div class="scene" aria-hidden="true"></div>
+  <div class="shell voter-shell">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><span class="check"></span></span>
+        <span>网络2601班</span>
+      </div>
+      <a id="results-link" class="glass-link" href="/results" hidden>排行榜<span aria-hidden="true">↗</span></a>
+      <div id="identity" class="identity" hidden>
+        <span id="voter-name" class="voter-name"></span>
+        <span id="voter-role" class="voter-role" hidden>评委</span>
+        <button type="button" id="logout" class="text-button">退出</button>
+      </div>
+    </header>
+
+    <main class="card voter-card">
+      <section id="loading-view" class="loading-view" aria-label="加载中">
+        <p><span class="loading-dot" aria-hidden="true"></span>正在加载投票…</p>
+        <noscript><p>请在浏览器中启用 JavaScript 后打开投票。</p></noscript>
+      </section>
+
+      <section id="login-view" class="login-view" hidden aria-labelledby="login-title">
+        <div class="login-intro">
+          <div class="intro-copy">
+            <h1 id="login-title">班级投票</h1>
+            <p class="lead">按名单顺序逐一打分。</p>
+          </div>
+          <img class="ballot-illustration" src="/ballot-glass.webp" width="720" height="720" alt="" decoding="async">
+        </div>
+        <div class="login-controls">
+          <form id="login-form" class="login-form">
+            <label for="name">你的姓名</label>
+            <input id="name" name="name" placeholder="请输入姓名" autocomplete="name" maxlength="60" required aria-describedby="login-error">
+            <p id="login-error" class="message" role="alert"></p>
+            <button type="submit" id="login-button" class="primary-button">开始投票 <span class="arrow" aria-hidden="true">→</span></button>
+          </form>
+          <p class="rules">同学评分 0–5 分<span aria-hidden="true">·</span>自动跳过本人</p>
+        </div>
+      </section>
+
+      <section id="vote-view" class="vote-view" hidden aria-labelledby="candidate-name">
+        <div class="ballot-meter">
+          <div class="progress-header">
+            <label for="progress">评分进度</label>
+            <span id="progress-label"></span>
+          </div>
+          <progress id="progress" value="0" max="1"></progress>
+        </div>
+
+        <div class="candidate">
+          <p id="candidate-order" class="candidate-order"></p>
+          <h1 id="candidate-name" tabindex="-1"></h1>
+        </div>
+
+        <form id="ballot-form" class="ballot-controls">
+          <fieldset id="score-options" aria-describedby="vote-error">
+            <legend id="score-legend">选择分数</legend>
+            <div class="score-grid">
+              <label hidden><input type="radio" name="score" value="0" disabled><span>0<span class="sr-only"> 分</span></span></label>
+              <label><input type="radio" name="score" value="1" required><span>1<span class="sr-only"> 分</span></span></label>
+              <label><input type="radio" name="score" value="2"><span>2<span class="sr-only"> 分</span></span></label>
+              <label><input type="radio" name="score" value="3"><span>3<span class="sr-only"> 分</span></span></label>
+              <label><input type="radio" name="score" value="4"><span>4<span class="sr-only"> 分</span></span></label>
+              <label><input type="radio" name="score" value="5"><span>5<span class="sr-only"> 分</span></span></label>
+              <label hidden><input type="radio" name="score" value="6" disabled><span>6<span class="sr-only"> 分</span></span></label>
+              <label hidden><input type="radio" name="score" value="7" disabled><span>7<span class="sr-only"> 分</span></span></label>
+              <label hidden><input type="radio" name="score" value="8" disabled><span>8<span class="sr-only"> 分</span></span></label>
+              <label hidden><input type="radio" name="score" value="9" disabled><span>9<span class="sr-only"> 分</span></span></label>
+              <label hidden><input type="radio" name="score" value="10" disabled><span>10<span class="sr-only"> 分</span></span></label>
+            </div>
+          </fieldset>
+          <p id="vote-error" class="message" role="alert"></p>
+          <div class="vote-actions">
+            <button type="button" id="previous" class="secondary-button" hidden>上一位</button>
+            <button type="submit" id="next" class="primary-button" disabled>
+              <span id="next-label">下一位</span><span class="arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section id="done-view" class="done-view" hidden aria-labelledby="done-title">
+        <div class="done-mark" aria-hidden="true"><span class="check"></span></div>
+        <h1 id="done-title" tabindex="-1">投票已提交</h1>
+        <p id="done-summary" class="lead"></p>
+        <p id="done-error" class="message" role="alert"></p>
+        <button type="button" id="done-button" class="primary-button">返回登录</button>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
